@@ -6,6 +6,6 @@
 pub fn banner() {
     println!("\n ▄▀▄ █▄ █ ▀█▀ ██▀ ▄▀▄ ▀█▀ ██▀ █▀▄");
     println!(" █▀█ █ ▀█  █  █▄▄ █▀█  █  █▄▄ █▀▄");
-    println!("  ↳ Macos Malware Analysis Tool");
-    println!("    ↳ Created by Ford Larman");
+    println!("  ↳ Macos Malware Analysis Tool ↲");
+    println!("    ↳ Created by Ford Larman ↲");
 }
