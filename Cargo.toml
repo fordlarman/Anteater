@@ -1,0 +1,15 @@
+[package]
+name = "Anteater"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ansi_term = "0.12.1"
+cli-animate = "0.1.0"
+filesize = "0.2.0"
+fs = "0.0.5"
+hex = "0.4.3"
+macho = "0.4.1"
+nlist = "0.1.1"
+object = "0.39.1"
+sha256 = "1.6.0"
