@@ -15,8 +15,9 @@
   Ensure you have the Rust toolchain installed.
 
 ### Running the Project
-  ``bash
+  ```bash
   cargo build
-  cargo run``
+  cargo run
+  ```
 
 *This project is an opportunity for me to implement my rust learning (No AI used for coding). All mistakes are my own.*
