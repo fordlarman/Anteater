@@ -1,6 +1,13 @@
 use std::fs::File;
-use std::io::{self};
-use std::io::{BufReader, Read, Seek};
+use std::io::{BufReader, Read};
+
+pub enum FileType {
+    FatUniversal,
+    XmlPlistBplist,
+    MachO,
+    Pkg,
+    Unknown,
+}
 
 //Create SHA256 Hash //
 pub fn get_hash(path: &str) {
@@ -9,36 +16,28 @@ pub fn get_hash(path: &str) {
     println!("\n  [✔] SHA256 hash created: {}", hash);
 }
 
-/* Identify file type
-* CF FA ED FE or FE ED FA CF -> Mach-O (macOS Executable / Dylib)
-* 63 61 66 65 62 61 62 65 -> Fat/Universal Binary (Contains multiple architectures)
-* 3c 3f 78 6d 6c -> (<?xml) or Binary (bplist)  Property List (.plist)
-* 78 61 72 21 (xar!) -> macOS Installer Package (.pkg)
-* */
-
-pub fn identify_file_type(path: &str) -> io::Result<()> {
-    //Try match first 8 bytes of file.
-    let f = File::open(path)?;
+// Check FileType is known
+pub fn identify_file_type(path: &str) -> FileType {
+    let f = match File::open(path) {
+        Ok(f) => f,
+        Err(_) => return FileType::Unknown,
+    };
 
     let mut reader = BufReader::new(f);
 
-    let mut buffer = vec![0; 8]; // Make buffer for first 8 bytes
-    //reader.seek(std::io::SeekFrom::Start(16384))?; // Look for Mach-O
+    let mut buffer = [0u8; 8]; // Get first 8 bytes
 
-    // Read the 8 bytes from file
-    reader.read_exact(&mut buffer)?;
-
-    print!("  [+] File Header: ");
-    // Convert bytes to hex and print
-    for byte in &buffer {
-        print!("  {:02X}", byte);
+    if reader.read_exact(&mut buffer).is_err() {
+        return FileType::Unknown;
     }
 
-    Ok(())
+    println!("  [-] Checking header matches known signatures.");
 
-    // check if they match Fat (8 bytes).
-
-    // if not check the first 5 match <?xml or bplist.
-
-    // if not Fat check xar!, Mach-O or dylib (4 bytes).
+    match buffer {
+        [0x63, 0x61, 0x66, 0x65, 0x62, 0x61, 0x62, 0x65] => FileType::FatUniversal,
+        [0x63, 0x61, 0x66, 0x65, 0x62, ..] => FileType::XmlPlistBplist,
+        [0xCF, 0xFA, 0xED, 0xFE, ..] => FileType::MachO,
+        [0x78, 0x61, 0x72, 0x21, ..] => FileType::Pkg,
+        _ => FileType::Unknown,
+    }
 }
