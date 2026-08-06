@@ -4,8 +4,8 @@
 
 // Show ascii banner
 pub fn banner() {
-    println!("");
-    println!(r#"▄▀▄ █▄ █ ▀█▀ ██▀ ▄▀▄ ▀█▀ ██▀ █▀▄  \(")/ "#);
-    println!(r#"█▀█ █ ▀█  █  █▄▄ █▀█  █  █▄▄ █▀▄  -( )-  "#);
-    println!(r#" ↳ Macos Malware Analysis Tool    /(_)\ "#);
+    println!(r#"                                   \  \"#);
+    println!(r#"▄▀▄ █▄ █ ▀█▀ ██▀ ▄▀▄ ▀█▀ ██▀ █▀▄   |__/"#);
+    println!(r#"█▀█ █ ▀█  █  █▄▄ █▀█  █  █▄▄ █▀▄  (o o)"#);
+    println!(r#" ↳ Macos Malware Analysis Tool     ( )"#);
 }
