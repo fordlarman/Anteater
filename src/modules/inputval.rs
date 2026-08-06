@@ -1,18 +1,27 @@
 use std::{path::Path, process::exit};
 
-// Check file exists at location
+//1. Check location exists
 pub fn file_exists(trim_path: &str) {
     let path = Path::new(&trim_path);
     if path.exists() {
-        println!("  [✔] The file exists.");
+        println!("\n  [✔] The path exists.");
+        //Check is file
+        //isfile(path)
+        //Check size
+        filesize(trim_path);
     } else {
-        println!("  [x] The file does not exist! Start again.");
+        println!("\n  [x] The path does not exist! Start again.");
         exit(0);
     }
 }
 
-// Checks size of file is less than 20GB.
-pub fn filesize(filepath: &str) {
+//2.  Check it is a file not directory etc.
+pub fn isfile(filepath: &str) {
+    let path = Path::new(&filepath);
+}
+
+//3. Checks size of file is less than 20GB.
+fn filesize(filepath: &str) {
     let path = Path::new(&filepath);
     let realsize = filesize::file_real_size(path);
     match realsize {
